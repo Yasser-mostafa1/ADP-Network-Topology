@@ -1,0 +1,43 @@
+# Ignore unused raw media files while keeping the 26 photos referenced in assets/data.js
+خريطة الميناء الجاف مسقط رأسي/
+
+المبنى اللوجيستي-HZ1/*
+!المبنى اللوجيستي-HZ1/SL Server Room/
+المبنى اللوجيستي-HZ1/SL Server Room/*
+!المبنى اللوجيستي-HZ1/SL Server Room/WhatsApp Image 2026-12-12 at 11.15.46 AM.jpeg
+!المبنى اللوجيستي-HZ1/SL Server Room/WhatsApp Image 2026-12-12 at 11.15.47 AM.jpeg
+!المبنى اللوجيستي-HZ1/SL Server Room/WhatsApp Image 2026-12-12 at 11.15.48 AM.jpeg
+!المبنى اللوجيستي-HZ1/SL Server Room/IMG_20261214_135006.jpg
+!المبنى اللوجيستي-HZ1/SL Server Room/IMG_20261214_134146.jpg
+!المبنى اللوجيستي-HZ1/SL Server Room/IMG_20261214_135826.jpg
+
+راك ثلاجه 1/*
+!راك ثلاجه 1/WhatsApp Image 2026-12-24 at 1.59.42 PM.jpeg
+!راك ثلاجه 1/WhatsApp Image 2026-12-24 at 1.59.42 PM (1).jpeg
+!راك ثلاجه 1/WhatsApp Image 2026-12-24 at 2.02.46 PM.jpeg
+!راك ثلاجه 1/WhatsApp Image 2026-12-24 at 2.03.10 PM.jpeg
+!راك ثلاجه 1/WhatsApp Image 2026-12-24 at 2.09.55 PM.jpeg
+!راك ثلاجه 1/WhatsApp Image 2026-12-24 at 2.09.56 PM.jpeg
+
+راك ثلاجه 2/*
+!راك ثلاجه 2/WhatsApp Image 2026-12-24 at 2.15.36 PM.jpeg
+!راك ثلاجه 2/WhatsApp Image 2026-12-24 at 2.15.36 PM (1).jpeg
+!راك ثلاجه 2/WhatsApp Image 2026-12-24 at 2.16.41 PM.jpeg
+!راك ثلاجه 2/WhatsApp Image 2026-12-24 at 2.16.49 PM.jpeg
+!راك ثلاجه 2/WhatsApp Image 2026-12-24 at 2.19.32 PM.jpeg
+!راك ثلاجه 2/WhatsApp Image 2026-12-24 at 2.17.44 PM.jpeg
+!راك ثلاجه 2/WhatsApp Image 2026-12-24 at 2.17.15 PM.jpeg
+!راك ثلاجه 2/WhatsApp Image 2026-12-24 at 2.21.04 PM.jpeg
+
+راك ثلاجه 4/*
+!راك ثلاجه 4/WhatsApp Image 2026-12-24 at 3.03.56 PM.jpeg
+!راك ثلاجه 4/WhatsApp Image 2026-12-24 at 3.05.02 PM.jpeg
+!راك ثلاجه 4/WhatsApp Image 2026-12-24 at 3.05.02 PM (3).jpeg
+!راك ثلاجه 4/WhatsApp Image 2026-12-24 at 3.05.02 PM (1).jpeg
+!راك ثلاجه 4/WhatsApp Image 2026-12-24 at 3.05.02 PM (2).jpeg
+!راك ثلاجه 4/WhatsApp Image 2026-12-24 at 3.12.57 PM.jpeg
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
