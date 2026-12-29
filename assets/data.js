@@ -411,7 +411,7 @@ window.PORT_DATA = (function () {
         { title: "الجزء الأوسط: SW2 + Hikvision NVR + PP5", path: "المبنى اللوجيستي-HZ1/SL Server Room/WhatsApp Image 2026-12-12 at 11.15.48 AM.jpeg" },
         { title: "توصيلات FortiGate 120G وملصقات VODA / Int", path: "المبنى اللوجيستي-HZ1/SL Server Room/IMG_20261214_135006.jpg" },
         { title: "راوتر الإنترنت الأرضي Huawei VDSL (العامرية)", path: "المبنى اللوجيستي-HZ1/SL Server Room/IMG_20261214_134146.jpg" },
-        { title: "الجانب الخلفي للراك وشاشة HP", path: "المبنى اللوجيستي-HZ1/SL Server Room/IMG_20261214_135826.jpg" }
+        { title: "الجانب الخلفي للراك وشاشة HP", path: "assets/photos/hz1_rear_monitor.jpg" }
       ],
       units: [
         { u: "U24", id: "PASS-U24", type: "pass", name: "مساحة تمرير كابلات علوية (Top Cable Pass-through)", span: 1 },
