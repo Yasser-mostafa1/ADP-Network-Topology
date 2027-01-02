@@ -121,9 +121,9 @@ window.RackViewer = (function () {
       hz1_core: "🔴 HZ1 السيرفر روم (24U)",
       cs1_rack: "🔴 ثلاجة 1 (CS1)",
       cs2_lower: "🔴 ثلاجة 2 سفلي (CS2)",
-      cs2_upper: "🔵 ثلاجة 2 علوي (الإدارة)",
+      cs2_upper: "🔵 ثلاجة 2 علوي (البوفيه)",
       cs4_rack: "🔴 ثلاجة 4 (CS4)",
-      gate_rack: "🟠 البوابة (الأمن)",
+      gate_rack: "🟠 البوابة (غرفة الأمن 9U)",
       cs3_rack: "⚪ ثلاجة 3 (قيد الاستكشاف)"
     };
     el.innerHTML = order.map(id => `

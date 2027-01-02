@@ -320,10 +320,10 @@ window.RoomInteriorView = (function () {
           <rect x="490" y="122" width="190" height="175" rx="12" fill="rgba(59,130,246,0.22)" stroke="#3b82f6" stroke-width="3"/>
           <circle cx="585" cy="162" r="24" fill="#2563eb" stroke="#bfdbfe" stroke-width="2.5"/>
           <text x="585" y="167" fill="#fff" font-size="16" font-weight="800" text-anchor="middle">🔵</text>
-          <text x="585" y="208" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">الراك العلوي (الإدارة)</text>
-          <text x="585" y="228" fill="#93c5fd" font-size="11" text-anchor="middle">الدائرة الزرقاء بالخريطة</text>
+          <text x="585" y="208" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">الراك العلوي (فوق البوفيه)</text>
+          <text x="585" y="228" fill="#93c5fd" font-size="11" text-anchor="middle">Brocade ICX 6450-24 + PDU</text>
           <rect x="520" y="248" width="130" height="30" rx="15" fill="#2563eb"/>
-          <text x="585" y="267" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">فتح قالب الراك ←</text>
+          <text x="585" y="267" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">فتح الراك الموثّق ←</text>
         </g>
       </svg>`;
     }
@@ -406,9 +406,9 @@ window.RoomInteriorView = (function () {
             <rect x="462" y="48" width="234" height="72" rx="11" fill="rgba(11,19,36,0.96)" stroke="#3b82f6" stroke-width="2.6"/>
             <circle cx="487" cy="84" r="15" fill="#2563eb" stroke="#fff" stroke-width="2"/>
             <text x="487" y="88" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">UP</text>
-            <text x="599" y="73" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">الراك العلوي 🔵 (الإدارة)</text>
-            <text x="599" y="91" fill="#bfdbfe" font-size="9.8" text-anchor="middle">الدور العلوي • شركة Safety Link</text>
-            <text x="599" y="108" fill="#60a5fa" font-size="10" font-weight="700" text-anchor="middle">اضغط لفتح الراك العلوي ↗</text>
+            <text x="599" y="73" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">الراك العلوي 🔵 (فوق البوفيه)</text>
+            <text x="599" y="91" fill="#bfdbfe" font-size="9.8" text-anchor="middle">Brocade 6450-24 + PDU • Safety Link</text>
+            <text x="599" y="108" fill="#60a5fa" font-size="10" font-weight="700" text-anchor="middle">اضغط لفتح الراك الموثّق ↗</text>
           </g>
         ` : ""}
       </svg>`;
@@ -434,8 +434,8 @@ window.RoomInteriorView = (function () {
           <rect x="285" y="48" width="210" height="122" rx="12" fill="${b.id === 'gate' ? 'rgba(245,158,11,0.22)' : '#1a2234'}" stroke="#f59e0b" stroke-width="3"/>
           <text x="390" y="78" fill="#fef08a" font-size="15" font-weight="800" text-anchor="middle">البوابة الرئيسية (غرفة الأمن)</text>
           <rect x="315" y="94" width="150" height="58" rx="8" fill="#0b101b" stroke="#fbbf24" stroke-width="2"/>
-          <text x="390" y="118" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">راك حائطي صغير (غرفة الأمن)</text>
-          <text x="390" y="138" fill="#fcd34d" font-size="10.5" text-anchor="middle">اضغط لفتح قالب التوثيق ↗</text>
+          <text x="390" y="118" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">راك 9U • Legrand Fiber + Cisco 1300</text>
+          <text x="390" y="138" fill="#fcd34d" font-size="10.5" text-anchor="middle">موثّق من الصور — اضغط للفتح ↗</text>
         </g>
 
         <!-- Underground Trench Down to Weighbridge -->

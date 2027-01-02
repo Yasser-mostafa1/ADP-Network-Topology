@@ -144,18 +144,19 @@ window.PORT_DATA = (function () {
       nameAr: "البوابة الرئيسية — غرفة الأمن",
       nameEn: "Main Port Gate & Security Room",
       category: "transit",
-      status: "pending",
-      statusAr: "تم الرصد — قيد التوثيق",
+      status: "mapped",
+      statusAr: "موثّق من الصور (9U Fiber)",
       x: 222, z: 186, w: 86, d: 44, h: 24,
       color: "#f59e0b",
       accent: "#fbbf24",
       rackIds: ["gate_rack"],
       booths: [{ rx: 8, rz: 24, rw: 16, rd: 14 }, { rx: 62, rz: 24, rw: 16, rd: 14 }],
-      summary: "بوابة الدخول والخروج الرئيسية للميناء الجاف. تستقبل خط الربط القادم من السيرفر روم في المبنى اللوجيستي داخل راك حائطي صغير معلق عند غرفة الأمن، ومنه يمتد كابل تحت الأرض إلى الميزان.",
+      summary: "بوابة الدخول والخروج الرئيسية للميناء الجاف. تضم راك حائطي 9U بغرفة الأمن يحتوي على باتش بانل فايبر Legrand 24p وباتش بانل Schneider Actassi 24p وسويتش Cisco Catalyst 1300 (24p + 4× SFP) بوصلتي فايبر Single-Mode صفراوين نشطتين (من HZ1 وإلى الميزان/CS3).",
       highlights: [
-        "يستقبل الوصلة القادمة مباشرة من المبنى اللوجيستي HZ1",
-        "يحتوي على راك صغير معلق بغرفة الأمن (جاهز لإضافة تفاصيله فور التصوير)",
-        "يخرج منه خط أرضي مدفون تحت الأرض باتجاه مبنى الميزان الإلكتروني"
+        "راك حائطي 9U بمروحة سقفية داخل غرفة الأمن بالبوابة الرئيسية",
+        "سويتش Cisco Catalyst 1300 (24p + 4× SFP): وصلتا فايبر Single-Mode نشطتان على SFP1 و SFP3 (لمبات خضراء)",
+        "باتش بانل فايبر Legrand (24p Duplex LC) + باتش بانل نحاس Schneider Electric Actassi (6 بورتات موصلة)",
+        "ملاحظة ميدانية: وجود زوج فايبر LC أصفر متدلي غير موصل أمام SFP1 يحتاج مراجعة"
       ],
       hasRoomView: true
     },
@@ -218,13 +219,13 @@ window.PORT_DATA = (function () {
       rackIds: ["cs2_lower", "cs2_upper"],
       rackMarkers: [
         { rackId: "cs2_lower", rx: 14, rz: 14, color: "#ef4444", floor: "أرضي (ظهر المبنى)", label: "الراك السفلي 🔴" },
-        { rackId: "cs2_upper", rx: 102, rz: 14, color: "#3b82f6", floor: "علوي (الإدارة)", label: "الراك العلوي 🔵" }
+        { rackId: "cs2_upper", rx: 102, rz: 14, color: "#3b82f6", floor: "علوي (البوفيه — الإدارة)", label: "الراك العلوي 🔵 (البوفيه)" }
       ],
-      summary: "المبنى الأهم داخل الميناء: يضم 4 عنابر تبريد بالدور الأرضي والمقر الإداري التشغيلي لشركة Safety Link بالدور العلوي. يحتوي على راكين متصلين ببعضهما: الراك السفلي في ظهر المبنى (دائرة حمراء — Brocade 24p + فايبر OM3 + Microsemi PoE+) ويغذي الراك العلوي بمكاتب الإدارة (دائرة زرقاء).",
+      summary: "المبنى الأهم داخل الميناء: يضم 4 عنابر تبريد بالدور الأرضي والمقر الإداري التشغيلي لشركة Safety Link بالدور العلوي. يحتوي على راكين موثّقين بالصور: الراك السفلي في ظهر المبنى (دائرة حمراء — Brocade 6430-24 + فايبر OM3 + Microsemi PoE+) والراك العلوي فوق البوفيه بالدور الإداري (دائرة زرقاء — Brocade ICX 6450-24 + PDU علوي).",
       highlights: [
         "المقر الإداري لشركة Safety Link (مشغّل ميناء العامرية الجاف)",
         "الراك السفلي (🔴): CONTEG 9U به Brocade ICX 6430-24 ووصلة فايبر OM3 فعالة على F2 وحاقن Microsemi PoE+",
-        "الراك العلوي (🔵): بالدور الإداري العلوي ومغذي مباشرة بكابلات صاعدة من الراك السفلي",
+        "الراك العلوي — فوق البوفيه (🔵): سويتش Brocade ICX 6450-24 (24p + 4× SFP/SFP+) متصل بـ 21 كابل مباشر مرقّم بأصفر + PDU علوي 6 مخارج",
         "التقسيم الأرضي: طرقة أمامية + 4 عنابر تبريد متساوية (2 يمين + 2 شمال)"
       ],
       hasRoomView: true
@@ -312,7 +313,7 @@ window.PORT_DATA = (function () {
       id: "link_hz1_gate",
       from: "hz1",
       to: "gate",
-      label: "توصيلة رئيسية: السيرفر روم HZ1 ⟶ راك غرفة الأمن بالبوابة",
+      label: "وصلة فايبر Single-Mode: السيرفر روم HZ1 ⟶ راك غرفة الأمن بالبوابة (Cisco 1300 SFP1)",
       medium: "backbone",
       underground: false,
       color: "#38bdf8",
@@ -322,7 +323,7 @@ window.PORT_DATA = (function () {
       id: "link_gate_scale",
       from: "gate",
       to: "scale",
-      label: "كابل مدفون تحت الأرض: البوابة ⟶ الميزان الإلكتروني",
+      label: "فايبر/كابل مدفون تحت الأرض: راك البوابة (Cisco 1300 SFP3) ⟶ الميزان الإلكتروني",
       medium: "underground",
       underground: true,
       color: "#f59e0b",
@@ -637,38 +638,45 @@ window.PORT_DATA = (function () {
     },
 
     // =========================================================================
-    // RACK CS2 UPPER — Safety Link Admin Offices Upstairs (Blue Circle)
+    // RACK CS2 UPPER — Safety Link Admin Offices Upstairs (Buffet Wall Rack)
     // =========================================================================
     cs2_upper: {
       id: "cs2_upper",
       buildingId: "cs2",
-      nameAr: "الراك العلوي — الدور الإداري لشركة Safety Link (🔵 ثلاجة 2)",
-      nameEn: "CS2 Upper Admin Rack — Safety Link HQ Offices",
-      cabinetType: "Admin Floor Distribution Rack (متصل من الراك السفلي)",
+      nameAr: "الراك العلوي (فوق البوفيه) — الدور الإداري لشركة Safety Link (🔵 ثلاجة 2)",
+      nameEn: "CS2 Upper Admin Rack (Buffet Wall) — Brocade ICX 6450-24",
+      cabinetType: "Compact Wall-Mounted Black Steel Cabinet (فوق البوفيه — الدور العلوي)",
       badgeColor: "#3b82f6",
-      status: "pending",
-      statusAr: "متصل بالراك السفلي • جاهز للتسجيل",
-      subtitle: "يغذي مكاتب إدارة شركة Safety Link وقسم العمليات والتخليص الجمركي ومنصة نافذة بالدور العلوي",
+      status: "verified",
+      statusAr: "موثّق من الصور • Brocade 6450-24",
+      subtitle: "1U 6-Outlet PDU (مفتاح أحمر ON) • Brocade ICX 6450-24 (24p GE + 4× SFP/SFP+ X1–X4) • كابلات Cat6 مباشرة بترقيم أصفر",
       topOfRack: [],
       notes: [
-        { type: "info", title: "مصدر التغذية المباشر", text: "يتغذى هذا الراك مباشرة عبر كابلات صاعدة (Risers) من الراك السفلي الموجود في ظهر مبنى ثلاجة 2 (الدائرة الحمراء — Brocade ICX 6430-24)." },
-        { type: "warn", title: "بانتظار التصوير الميداني التفصيلي", text: "تم تجهيز قالب تفاعلي مبدئي (24 بورت باتش بانل + سويتش 24 بورت) بحيث يمكنك البدء فوراً بتسجيل نقاط المكاتب الإدارية وتحديث الموديل عند التصوير." }
+        { type: "info", title: "سويتش Brocade ICX 6450-24 (موثّق من الصور)", text: "مثبت أسفل الكابينة الحائطية فوق البوفيه بالدور الإداري العلوي لمبنى ثلاجة 2: 24 بورت جيجابت (21 بورت متصل: كابل أبيض على P2 + 20 كابل أزرق Cat6) + 4 منافذ SFP/SFP+ (X1–X4) فارغة للتوسعة، ولمبة PWR خضراء نشطة." },
+        { type: "info", title: "توصيل مباشر بدون باتش بانل (Direct Termination)", text: "تدخل حزمة كابلات Cat6 الزرقاء والأبيض مباشرة من فتحة الحائط أعلى الكابينة ومُرقّمة بحلقات صفراء، ومكبوّسة مباشرة بـ RJ45 داخل السويتش دون Patch Panel." },
+        { type: "warn", title: "كابل أزرق مفصول ومتدلي أمام السويتش", text: "تم رصد كابل Cat6 أزرق بطرف RJ45 وحلقة ترقيم صفراء مفصول ومتدلي أمام الجزء الأيسر للسويتش (قرب البورتات 1–4) — يُنصح بفحص النقطة المرتبطة به وتنظيم الكابلات." },
+        { type: "info", title: "وحدة الطاقة العلوية (1U 6-Outlet PDU)", text: "مشترك كهرباء أسود 1U بـ 6 مخارج ثلاثية ومفتاح تشغيل أحمر مضيء يميناً؛ المخرج الأيسر (رقم 1) يغذي سويتش Brocade." }
       ],
-      photos: [],
+      photos: [
+        { title: "منظر مباشر لراك البوفيه العلوي (PDU + Brocade ICX 6450-24)", path: "راك ثلاجه 2/راك البوفيه فوق المبنى/WhatsApp Image 2027-01-02 at 12.50.45 PM.jpeg" },
+        { title: "مدخل حزمة الكابلات الزرقاء من الحائط أعلى راك البوفيه", path: "راك ثلاجه 2/راك البوفيه فوق المبنى/WhatsApp Image 2027-01-02 at 12.50.45 PM (1).jpeg" }
+      ],
       units: [
+        { u: "U4", id: "CS2U-ENTRY", type: "entry", name: "فتحة دخول حزمة كابلات Cat6 من الحائط أعلى الراك (كابلات زرقاء وأبيض مرقّمة بأصفر — بدون باتش بانل)", span: 1 },
+        { u: "U3", id: "CS2U-PDU", type: "pdu", name: "مشترك كهرباء علوي 1U (6 مخارج ثلاثية — مفتاح أحمر ON يمين)", span: 1, switchSide: "right", activeOutlets: [1] },
+        { u: "U2", id: "CS2U-GAP", type: "pass", name: "مساحة تجميع وتنظيم الكابلات (يوجد كابل أزرق مفصول بطرف RJ45 متدلي للأمام)", span: 1 },
         {
-          u: "U6", id: "CS2U-PP1", type: "pp", name: "باتش بانل مكاتب الإدارة (24 Port — قالب جاهز للتوثيق)", span: 1,
-          ports: makeRangePorts("CS2U-PP1", 24, p => ({ cable: p <= 2 ? "blue" : "empty", location: p === 1 ? "Uplink من الراك السفلي CS2" : "", notes: p === 1 ? "كابل صاعد من Brocade ICX 6430-24 بالراك السفلي" : "" }))
-        },
-        {
-          u: "U4", id: "CS2U-SW1", type: "switch", brand: "cisco", modelPorts: 24, name: "سويتش الدور الإداري — Safety Link (24 Port — قالب جاهز للتوثيق)", span: 1,
-          ports: makeSwitchPorts("CS2U-SW1", 24, 4, p => ({
-            cable: p === 1 ? "blue" : "empty",
-            deviceType: p === 1 ? "سويتش / Uplink / فايروول" : "",
-            location: p === 1 ? "Uplink من الراك السفلي CS2" : ""
-          }), () => ({ cable: "empty" }))
-        },
-        { u: "U1", id: "CS2U-PDU", type: "pdu", name: "وحدة طاقة PDU (الدور الإداري)", span: 1, switchSide: "left", activeOutlets: [1, 2] }
+          u: "U1", id: "CS2U-BROCADE", type: "brocade_24", name: "سويتش Brocade ICX 6450-24 (24p GE + 4× SFP/SFP+ X1–X4 — لمبة PWR خضراء)", span: 1,
+          ports: makeSwitchPorts("CS2U-BROCADE", 24, 4, p => {
+            if (p === 1) return { cable: "empty", notes: "فارغ حالياً" };
+            if (p === 2) return { cable: "white", ledActive: true, deviceType: "سويتش / Uplink / فايروول", location: "كابل أبيض — Uplink صاعد من الراك السفلي CS2", peer: "CS2L-BROCADE", notes: "كابل أبيض مميز داخل إلى البورت 2 من حزمة الصاعد" };
+            if (p === 3) return { cable: "blue", ledActive: true, deviceType: "كمبيوتر / مكتب (PC)", location: "مكتب إداري — الدور العلوي CS2", notes: "كابل Cat6 أزرق مباشر" };
+            if (p === 4) return { cable: "empty", notes: "فارغ (قرب الكابل الأزرق المفصول المتدلي أمام السويتش)" };
+            if (p >= 5 && p <= 12) return { cable: "blue", ledActive: (p === 5 || p === 11), deviceType: "كمبيوتر / مكتب (PC)", location: "مكتب إداري — الدور العلوي CS2", notes: p >= 7 && p <= 10 ? "كابل Cat6 أزرق مباشر مرقّم بحلقة صفراء" : "كابل Cat6 أزرق مباشر" };
+            if (p >= 13 && p <= 23) return { cable: "blue", ledActive: (p === 13 || p === 23), deviceType: "كمبيوتر / مكتب (PC)", location: "مكتب إداري — الدور العلوي CS2", notes: (p === 13 || p === 23) ? "كابل Cat6 أزرق مرقّم بحلقة صفراء — لمبة Link خضراء مرصودة" : "كابل Cat6 أزرق مباشر مرقّم بحلقة صفراء" };
+            return { cable: "empty", notes: "فارغ (Spare)" };
+          }, () => ({ cable: "empty", notes: "منفذ SFP/SFP+ فارغ وجاهز للتوسعة بالفايبر" }), ["X1", "X2", "X3", "X4"])
+        }
       ]
     },
 
@@ -729,33 +737,68 @@ window.PORT_DATA = (function () {
     },
 
     // =========================================================================
-    // PLACEHOLDER / EXPANDABLE RACKS (Gate & CS3)
+    // GATE RACK — Main Gate Security Room (9U Wall-Mounted Fiber + Cisco 1300)
     // =========================================================================
     gate_rack: {
       id: "gate_rack",
       buildingId: "gate",
-      nameAr: "راك البوابة الرئيسية — غرفة الأمن (قيد التوثيق)",
-      nameEn: "Main Gate Security Wall-Mounted Rack",
-      cabinetType: "Small Wall-Mounted Cabinet (غرفة الأمن)",
+      nameAr: "راك البوابة الرئيسية — غرفة الأمن (9U Wall-Mounted Fiber)",
+      nameEn: "Main Gate Security Room 9U Rack",
+      cabinetType: "9U Wall-Mounted Black Glass-Door Cabinet + Top Roof Fan",
       badgeColor: "#f59e0b",
-      status: "pending",
-      statusAr: "تم رصده • بانتظار التصوير",
-      subtitle: "نقطة الاستقبال الأولى داخل الميناء بعد المبنى اللوجيستي HZ1 — ومنه يمتد الخط تحت الأرض إلى الميزان",
+      status: "verified",
+      statusAr: "موثّق من الصور • 9U + فايبر SM",
+      subtitle: "مروحة سقفية • Legrand 24p Fiber LC • Schneider Actassi 24p + Manager • Cisco Catalyst 1300 (24p + 4× SFP) • PDU",
       topOfRack: [],
       notes: [
-        { type: "warn", title: "بانتظار التصوير والتوثيق الميداني", text: "تم إنشاء هذا القالب التفاعلي لتتمكن من إضافة تفاصيل السويتش والباتش بانل فور تصوير الراك المعلق عند غرفة الأمن بالبوابة." }
+        { type: "info", title: "وصلتا فايبر Single-Mode نشطتان (Cisco Catalyst 1300)", text: "سويتش Cisco Catalyst 1300 (24 بورت + 4 SFP — لمبة SYS خضراء) يعمل بوصلتي فايبر أصفر Single-Mode نشطتين على المنفذين SFP1 و SFP3 (لمبتا Link خضراوان) عبر باتش بانل الفايبر Legrand 24p LC — إحداهما قادمة من السيرفر روم HZ1 والأخرى متجهة للميزان ومركز توزيع CS3." },
+        { type: "warn", title: "زوج فايبر أصفر LC متدلي غير موصل أمام SFP1", text: "يوجد طرفا فايبر أصفر Single-Mode (رؤوس LC زرقاء بـ boots سوداء وحمراء) نازلان من باتش بانل Legrand ومتدليان دون توصيل أمام المنفذ SFP1 — يُنصح بفحصهما وتغطية الأطراف بـ Dust Caps للحماية من الأتربة." },
+        { type: "info", title: "باتش بانل Schneider Electric Actassi 24p (U7)", text: "البورتات 01–06 موصلة بكابلات بيضاء مباشرة إلى سويتش Cisco، والبورتان 07–08 مركّب بهما Keystones فارغة جاهزة للتوصيل، بينما البورتات 09–24 فارغة بدون Keystones." },
+        { type: "info", title: "سعة التوسعة المتاحة في سويتش غرفة الأمن", text: "إجمالي البورتات النحاسية المتصلة حالياً 9 بورتات فقط (6 أبيض من الباتش بانل + 3 أزرق من الخراطيم السفلية)، ويتبقى 15 بورت جيجابت فارغاً (10–24) ومنفذا SFP (2 و 4) جاهزان لأي توسعة مستقبلية عند البوابة." }
       ],
-      photos: [],
+      photos: [
+        { title: "منظر كامل لراك غرفة الأمن 9U بالبوابة الرئيسية", path: "راك غرفة الامن/WhatsApp Image 2027-01-02 at 12.25.46 PM.jpeg" },
+        { title: "تفاصيل Legrand Fiber + Actassi + سويتش Cisco Catalyst 1300 ولمبات الفايبر", path: "راك غرفة الامن/WhatsApp Image 2027-01-02 at 12.25.46 PM (1).jpeg" }
+      ],
       units: [
+        { u: "U9", id: "GATE-FAN", type: "fan", name: "مروحة تهوية سقفية بالراك (Top Roof Exhaust Fan)", span: 1, fanOn: true },
         {
-          u: "U6", id: "GATE-SW1", type: "switch", brand: "cisco", modelPorts: 12, name: "سويتش البوابة — غرفة الأمن (قالب مبدئي قابل للتعديل)", span: 1,
-          ports: makeSwitchPorts("GATE-SW1", 12, 2, p => {
-            if (p === 1) return { cable: "white", deviceType: "سويتش / Uplink / فايروول", location: "وارد من السيرفر روم HZ1", peer: "HZ1 Core" };
-            if (p === 2) return { cable: "yellow", deviceType: "سويتش / Uplink / فايروول", location: "صادر تحت الأرض إلى الميزان ⟶ CS3", peer: "SCALE / CS3" };
+          u: "U8", id: "GATE-FPP", type: "fiber", name: "باتش بانل فايبر Legrand (24 Port Duplex LC — Single-Mode)", span: 1,
+          ports: makeRangePorts("GATE-FPP", 24, p => {
+            if (p === 1 || p === 2) return { cable: "yellow", status: "ok", deviceType: "فايبر رئيسي (Fiber Uplink)", peer: "GATE-SW1 / HZ1 Core", notes: `كابل فايبر أصفر Single-Mode متصل (منفذ ${p})` };
+            if (p === 21 || p === 23) return { cable: "yellow", deviceType: "فايبر رئيسي (Fiber Uplink)", peer: "GATE-SW1 / SCALE-CS3", notes: p === 21 ? "كابل فايبر أصفر متصل (أحد الأطراف متدلي أمام SFP1 — يُرجى المراجعة)" : "كابل فايبر أصفر Single-Mode متصل" };
             return { cable: "empty" };
-          }, () => ({ cable: "empty" }), ["F1", "F2"])
+          })
         },
-        { u: "U1", id: "GATE-PDU", type: "pdu", name: "وحدة طاقة PDU (غرفة الأمن)", span: 1, switchSide: "left", activeOutlets: [1] }
+        {
+          u: "U7", id: "GATE-PP1", type: "pp", name: "باتش بانل نحاس Schneider Electric Actassi (24 Port Modular)", span: 1,
+          ports: makeRangePorts("GATE-PP1", 24, p => {
+            if (p <= 6) return { cable: "white", peer: "GATE-SW1", notes: "كابل أبيض Cat6 متصل بسويتش Cisco Catalyst 1300" };
+            if (p === 7 || p === 8) return { cable: "empty", notes: "Keystone مركّب وفارغ (جاهز للتوصيل)" };
+            return { cable: "empty", notes: "فتحة فارغة بدون Keystone" };
+          })
+        },
+        { u: "U6", id: "GATE-CM", type: "cm", name: "منظم كابلات أفقي — Schneider Electric Actassi 1U", span: 1 },
+        { u: "U5–U4", id: "GATE-GAP", type: "pass", name: "مساحة تمرير وتوزيع الكابلات (2U Open Space)", span: 1 },
+        {
+          u: "U3", id: "GATE-SW1", type: "switch", brand: "cisco", modelPorts: 24, name: "سويتش Cisco Catalyst 1300 (24 Port + 4× SFP — لمبة SYS خضراء)", span: 1,
+          ports: makeSwitchPorts("GATE-SW1", 24, 4, p => {
+            if (p === 1 || p === 2 || p === 3 || p === 5 || p === 7 || p === 9) {
+              return { cable: "white", ledActive: (p === 2), peer: "GATE-PP1", location: "نقطة باتش بانل غرفة الأمن", notes: "كابل أبيض قادم من باتش بانل Schneider Actassi (01–06)" };
+            }
+            if (p === 4 || p === 6 || p === 8) {
+              return { cable: "blue", location: "نقطة شبكة / كاميرا بالبوابة", notes: "كابل Cat6 أزرق قادم من الخراطيم السفلية" };
+            }
+            return { cable: "empty" };
+          }, s => {
+            if (s === 1) return { cable: "yellow", ledActive: true, status: "ok", deviceType: "فايبر رئيسي (Fiber Uplink)", location: "فايبر Uplink وارد من السيرفر روم HZ1", peer: "GATE-FPP / HZ1 Core", notes: "ترانسيفر SFP + فايبر أصفر SM — لمبة Link خضراء نشطة!" };
+            if (s === 2) return { cable: "empty", notes: "فارغ (يوجد زوج فايبر LC أصفر متدلي أمام SFP1 غير موصل)" };
+            if (s === 3) return { cable: "yellow", ledActive: true, status: "ok", deviceType: "فايبر رئيسي (Fiber Uplink)", location: "فايبر صادر تحت الأرض نحو الميزان ⟶ CS3", peer: "GATE-FPP / SCALE-CS3", notes: "ترانسيفر SFP + فايبر أصفر SM — لمبة Link خضراء نشطة!" };
+            return { cable: "empty" };
+          }, ["SFP1", "SFP2", "SFP3", "SFP4"])
+        },
+        { u: "U2", id: "GATE-PDU", type: "pdu", name: "مشترك كهرباء خلفي 1U (مفتاح أحمر مضيء ON)", span: 1, switchSide: "left", activeOutlets: [1, 2] },
+        { u: "U1", id: "GATE-ENTRY", type: "entry", name: "خراطيم فليكسبل رمادي وأحمر سفلية لدخول كابلات البوابة والفايبر", span: 1 }
       ]
     },
 
