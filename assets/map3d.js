@@ -37,11 +37,17 @@ window.PortMap3D = (function () {
   let animTime = 0;
   let rafId = null;
 
-  // Pointer interaction state
+  // Pointer & touch interaction state
   let isDragging = false;
   let dragMode = "orbit"; // "orbit" | "pan"
   let dragMoved = false;
   let lastX = 0, lastY = 0;
+  let touchStartX = 0, touchStartY = 0;
+  let pinchDist = 0;
+  let pinchMidX = 0, pinchMidY = 0;
+  let lastTapTime = 0;
+  let lastTapBuildingId = null;
+  const isTouchCapable = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
 
   // Callbacks
   let onSelectBuilding = null;
@@ -57,15 +63,21 @@ window.PortMap3D = (function () {
 
     resize();
     window.addEventListener("resize", resize);
+    window.addEventListener("orientationchange", () => setTimeout(resize, 120));
+    if (typeof ResizeObserver !== "undefined" && canvas.parentElement) {
+      const ro = new ResizeObserver(() => resize());
+      ro.observe(canvas.parentElement);
+    }
     bindEvents();
     startLoop();
   }
 
   function resize() {
-    if (!canvas) return;
+    if (!canvas || !canvas.parentElement) return;
     const rect = canvas.parentElement.getBoundingClientRect();
-    width = Math.max(300, rect.width);
-    height = Math.max(300, rect.height);
+    if (rect.width < 10 || rect.height < 10) return;
+    width = rect.width;
+    height = rect.height;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
@@ -88,14 +100,17 @@ window.PortMap3D = (function () {
     const cy = rz * sinP - y * cosP;
     const depth = rz * cosP + y * sinP;
 
-    const baseScale = (Math.min(width, height) / 760) * cam.zoom;
+    // Uniform scale fitted to BOTH width & height so angles and proportions never distort on any screen
+    const fitW = viewMode === "2d" ? 960 : 920;
+    const fitH = viewMode === "2d" ? 760 : 680;
+    const baseScale = Math.max(0.32, Math.min(width / fitW, height / fitH)) * cam.zoom;
     const fovDist = 1450;
     const pFactor = cam.persp > 0.01 ? (fovDist / Math.max(240, fovDist + depth * cam.persp)) : 1;
     const scale = baseScale * pFactor;
 
     return {
       x: width * 0.5 + rx * scale,
-      y: height * 0.52 + cy * scale,
+      y: height * (width < 640 ? 0.50 : 0.52) + cy * scale,
       depth: depth,
       scale: scale
     };
@@ -241,6 +256,121 @@ window.PortMap3D = (function () {
       if (b) {
         onOpenBuilding(b.id);
       }
+    });
+
+    // Multi-touch support (1-finger orbit/pan, 2-finger pinch zoom & pan, tap / double-tap)
+    function panByDelta(dx, dy) {
+      const panScale = (width < 640 ? 1.85 : 1.25) / Math.max(0.4, cam.zoom);
+      const cosY = Math.cos(-cam.yaw);
+      const sinY = Math.sin(-cam.yaw);
+      const gdx = (-dx * cosY - -dy * sinY) * panScale;
+      const gdz = (-dx * sinY + -dy * cosY) * panScale;
+      targetCam.cx = Math.max(60, Math.min(940, targetCam.cx + gdx));
+      targetCam.cz = Math.max(40, Math.min(740, targetCam.cz + gdz));
+    }
+
+    canvas.addEventListener("touchstart", e => {
+      if (e.touches.length === 1) {
+        const t = e.touches[0];
+        isDragging = true;
+        dragMoved = false;
+        lastX = touchStartX = t.clientX;
+        lastY = touchStartY = t.clientY;
+        dragMode = viewMode === "2d" ? "pan" : "orbit";
+        pinchDist = 0;
+      } else if (e.touches.length === 2) {
+        isDragging = false;
+        dragMoved = true;
+        const t0 = e.touches[0], t1 = e.touches[1];
+        pinchDist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
+        pinchMidX = (t0.clientX + t1.clientX) * 0.5;
+        pinchMidY = (t0.clientY + t1.clientY) * 0.5;
+      }
+      if (tooltip) tooltip.style.display = "none";
+    }, { passive: true });
+
+    canvas.addEventListener("touchmove", e => {
+      if (e.touches.length === 1 && isDragging) {
+        e.preventDefault();
+        const t = e.touches[0];
+        const dx = t.clientX - lastX;
+        const dy = t.clientY - lastY;
+        if (Math.hypot(t.clientX - touchStartX, t.clientY - touchStartY) > 10) {
+          dragMoved = true;
+        }
+        lastX = t.clientX;
+        lastY = t.clientY;
+
+        if (dragMode === "orbit" && viewMode === "3d") {
+          targetCam.yaw += dx * 0.0075;
+          targetCam.pitch = Math.max(0.32, Math.min(1.48, targetCam.pitch + dy * 0.006));
+        } else {
+          panByDelta(dx, dy);
+        }
+      } else if (e.touches.length === 2) {
+        e.preventDefault();
+        dragMoved = true;
+        const t0 = e.touches[0], t1 = e.touches[1];
+        const dist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
+        const midX = (t0.clientX + t1.clientX) * 0.5;
+        const midY = (t0.clientY + t1.clientY) * 0.5;
+        if (pinchDist > 10) {
+          zoomBy(dist / pinchDist);
+          panByDelta(midX - pinchMidX, midY - pinchMidY);
+        }
+        pinchDist = dist;
+        pinchMidX = midX;
+        pinchMidY = midY;
+      }
+    }, { passive: false });
+
+    canvas.addEventListener("touchend", e => {
+      if (e.touches.length === 0) {
+        const wasTap = isDragging && !dragMoved;
+        isDragging = false;
+        pinchDist = 0;
+
+        if (wasTap && e.changedTouches.length === 1) {
+          e.preventDefault();
+          const t = e.changedTouches[0];
+          const rect = canvas.getBoundingClientRect();
+          const mx = t.clientX - rect.left;
+          const my = t.clientY - rect.top;
+
+          const bcn = findHitBeacon(mx, my);
+          if (bcn) {
+            onOpenRack(bcn.rackId);
+            return;
+          }
+
+          const b = findHitBuilding(mx, my);
+          if (b) {
+            const now = Date.now();
+            if (lastTapBuildingId === b.id && (now - lastTapTime) < 340) {
+              lastTapTime = 0;
+              lastTapBuildingId = null;
+              onOpenBuilding(b.id);
+            } else {
+              lastTapTime = now;
+              lastTapBuildingId = b.id;
+              focusBuilding(b.id);
+              onSelectBuilding(b);
+            }
+          }
+        }
+      } else if (e.touches.length === 1) {
+        // Returning from 2-finger pinch to 1 finger
+        const t = e.touches[0];
+        lastX = t.clientX;
+        lastY = t.clientY;
+        isDragging = true;
+        pinchDist = 0;
+      }
+    }, { passive: false });
+
+    canvas.addEventListener("touchcancel", () => {
+      isDragging = false;
+      pinchDist = 0;
     });
   }
 
@@ -787,30 +917,31 @@ window.PortMap3D = (function () {
 
   function drawBuildingLabel(x, y, code, sub, color, active) {
     ctx.save();
-    ctx.font = "800 11px Segoe UI, Tahoma, sans-serif";
+    const compact = width < 640;
+    ctx.font = compact ? "800 9.5px Segoe UI, Tahoma, sans-serif" : "800 11px Segoe UI, Tahoma, sans-serif";
     const t1 = code;
     const t2 = sub;
     const w1 = ctx.measureText(t1).width;
-    ctx.font = "600 10px Segoe UI, Tahoma, sans-serif";
+    ctx.font = compact ? "600 8.5px Segoe UI, Tahoma, sans-serif" : "600 10px Segoe UI, Tahoma, sans-serif";
     const w2 = ctx.measureText(t2).width;
-    const bw = Math.max(w1, w2) + 20;
-    const bh = 32;
+    const bw = Math.max(w1, w2) + (compact ? 14 : 20);
+    const bh = compact ? 27 : 32;
 
     ctx.fillStyle = active ? "rgba(14, 165, 233, 0.92)" : "rgba(7, 13, 25, 0.86)";
     ctx.strokeStyle = active ? "#ffffff" : color;
     ctx.lineWidth = active ? 1.8 : 1.2;
-    drawRoundedRect(x - bw * 0.5, y - bh, bw, bh, 8);
+    drawRoundedRect(x - bw * 0.5, y - bh, bw, bh, compact ? 6 : 8);
     ctx.fill();
     ctx.stroke();
 
     ctx.textAlign = "center";
     ctx.fillStyle = "#ffffff";
-    ctx.font = "800 11px Consolas, Segoe UI, sans-serif";
-    ctx.fillText(t1, x, y - 18);
+    ctx.font = compact ? "800 9.5px Consolas, Segoe UI, sans-serif" : "800 11px Consolas, Segoe UI, sans-serif";
+    ctx.fillText(t1, x, y - (compact ? 15 : 18));
 
     ctx.fillStyle = active ? "#e0f2fe" : "#cbd5e1";
-    ctx.font = "600 9.5px Segoe UI, Tahoma, sans-serif";
-    ctx.fillText(t2, x, y - 6);
+    ctx.font = compact ? "600 8.2px Segoe UI, Tahoma, sans-serif" : "600 9.5px Segoe UI, Tahoma, sans-serif";
+    ctx.fillText(t2, x, y - (compact ? 5 : 6));
     ctx.restore();
   }
 
@@ -841,10 +972,10 @@ window.PortMap3D = (function () {
   function drawRackBeacons() {
     const beacons = [
       { rackId: "hz1_core", x: 139, y: 46, z: 98, color: "#ef4444", label: "الراك الرئيسي 24U (HZ1)" },
-      { rackId: "gate_rack", x: 242, y: 28, z: 210, color: "#f59e0b", label: "راك غرفة الأمن (البوابة)" },
+      { rackId: "gate_rack", x: 242, y: 28, z: 210, color: "#f59e0b", label: "راك غرفة الأمن 9U (البوابة)" },
       { rackId: "cs1_rack", x: 256, y: 24, z: 334, color: "#ef4444", label: "راك ثلاجة 1 (9U)" },
       { rackId: "cs2_lower", x: 396, y: 24, z: 334, color: "#ef4444", label: "ثلاجة 2 — الراك السفلي 🔴" },
-      { rackId: "cs2_upper", x: 484, y: 56, z: 334, color: "#3b82f6", label: "ثلاجة 2 — الراك العلوي 🔵 (الإدارة)" },
+      { rackId: "cs2_upper", x: 484, y: 56, z: 334, color: "#3b82f6", label: "ثلاجة 2 — الراك العلوي 🔵 (البوفيه)" },
       { rackId: "cs3_rack", x: 585, y: 24, z: 334, color: "#94a3b8", label: "ثلاجة 3 — عقدة التوزيع (قيد الاستكشاف)" },
       { rackId: "cs4_rack", x: 676, y: 24, z: 334, color: "#ef4444", label: "راك ثلاجة 4 (9U)" }
     ];
@@ -853,7 +984,8 @@ window.PortMap3D = (function () {
     for (const bc of beacons) {
       const sp = project(bc.x, bc.y, bc.z);
       const isHov = hoveredBeacon && hoveredBeacon.rackId === bc.rackId;
-      const r = isHov ? 11 : 8;
+      const baseR = width < 640 ? 9 : 8;
+      const r = isHov ? baseR + 3 : baseR;
 
       ctx.save();
       // Pulsing outer ring
@@ -883,12 +1015,13 @@ window.PortMap3D = (function () {
       ctx.fillRect(sp.x - 3.5, sp.y + 2, 7, 1.5);
       ctx.restore();
 
-      hitBeacons.push({ ...bc, x: sp.x, y: sp.y, r: r + 5 });
+      hitBeacons.push({ ...bc, x: sp.x, y: sp.y, r: r + (isTouchCapable || width < 768 ? 14 : 6) });
     }
   }
 
   return {
     init,
+    resize,
     setMode,
     resetCamera,
     focusBuilding,

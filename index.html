@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>خريطة شبكة ميناء العامرية الجاف التفاعلية 2D / 3D — Safety Link</title>
 <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -13,10 +13,11 @@
      ====================================================================== -->
 <header class="topbar">
   <div class="brand-wrap">
+    <button class="btn btn-ghost btn-sm menu-toggle-btn" id="btnToggleSidebar" onclick="App.toggleSidebar()" aria-label="فتح قائمة الشبكة">☰</button>
     <div class="brand-logo">SL</div>
     <div class="brand-text">
       <h1>
-        <span>خريطة شبكة ميناء العامرية الجاف — 2D / 3D</span>
+        <span class="brand-title-text">خريطة شبكة ميناء العامرية الجاف — 2D / 3D</span>
         <span class="badge-pill live">Safety Link • يعمل بدون إنترنت</span>
       </h1>
       <p>التتبع التفاعلي الكامل: المبنى اللوجيستي HZ1 ⟶ البوابة ⟶ الميزان ⟶ مركز توزيع CS3 ⟶ الثلاجات (CS1 / CS2 الإدارة / CS4)</p>
@@ -29,8 +30,8 @@
   </nav>
 
   <div class="topbar-actions">
-    <button class="btn btn-sm" onclick="App.openCompanyModal()">🏛️ عن Safety Link</button>
-    <button class="btn btn-success btn-sm" onclick="RackViewer.exportCSV(true)">📥 تصدير كل الراكات Excel</button>
+    <button class="btn btn-sm" onclick="App.openCompanyModal()" title="عن Safety Link">🏛️ <span class="btn-label">عن Safety Link</span></button>
+    <button class="btn btn-success btn-sm" onclick="RackViewer.exportCSV(true)" title="تصدير كل الراكات Excel">📥 <span class="btn-label">تصدير كل الراكات Excel</span></button>
   </div>
 </header>
 
@@ -39,8 +40,14 @@
      ====================================================================== -->
 <div class="app-shell">
 
+  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="App.closeSidebar()"></div>
+
   <!-- RIGHT SIDEBAR: Topology Explorer & Quick Jump -->
-  <aside class="sidebar">
+  <aside class="sidebar" id="appSidebar">
+    <div class="sidebar-mobile-head">
+      <span>📍 مستكشف الشبكة والراكات</span>
+      <button class="insp-close" onclick="App.closeSidebar()" aria-label="إغلاق القائمة">&times;</button>
+    </div>
     <div class="sidebar-scroll">
       <div>
         <div class="side-section-title">
@@ -97,22 +104,22 @@
 
       <!-- Top Floating HUD -->
       <div class="map-hud-top">
-        <div class="hud-group">
-          <button class="mode-btn active" id="btnMode3D" onclick="App.setMapMode('3d')">🧊 عرض ثلاثي الأبعاد 3D</button>
-          <button class="mode-btn" id="btnMode2D" onclick="App.setMapMode('2d')">📐 مسقط رأسي 2D</button>
+        <div class="hud-group hud-mode">
+          <button class="mode-btn active" id="btnMode3D" onclick="App.setMapMode('3d')">🧊 3D</button>
+          <button class="mode-btn" id="btnMode2D" onclick="App.setMapMode('2d')">📐 2D</button>
         </div>
 
-        <div class="hud-group">
-          <button class="layer-toggle on" id="togCutaway" onclick="App.toggleLayer('cutaway', this)">❄️ إظهار الـ 4 عنابر بالثلاجات</button>
-          <button class="layer-toggle on" id="togUnderground" onclick="App.toggleLayer('underground', this)">⚡ مسارات الكابلات الأرضية</button>
+        <div class="hud-group hud-layers">
+          <button class="layer-toggle on" id="togCutaway" onclick="App.toggleLayer('cutaway', this)">❄️ الـ 4 عنابر</button>
+          <button class="layer-toggle on" id="togUnderground" onclick="App.toggleLayer('underground', this)">⚡ الكابلات الأرضية</button>
           <button class="layer-toggle on" id="togFlow" onclick="App.toggleLayer('flow', this)">✨ تدفق الإشارة</button>
-          <button class="layer-toggle on" id="togContext" onclick="App.toggleLayer('context', this)">📦 ساحات الميناء (R/F/GW)</button>
+          <button class="layer-toggle on" id="togContext" onclick="App.toggleLayer('context', this)">📦 ساحات الميناء</button>
         </div>
 
-        <div class="hud-group">
+        <div class="hud-group hud-zoom">
           <button class="btn btn-ghost btn-sm" onclick="PortMap3D.zoomBy(1.2)" title="تكبير">＋</button>
           <button class="btn btn-ghost btn-sm" onclick="PortMap3D.zoomBy(0.82)" title="تصغير">－</button>
-          <button class="btn btn-ghost btn-sm" onclick="PortMap3D.resetCamera()" title="إعادة ضبط الكاميرا">🎯 توسيط</button>
+          <button class="btn btn-ghost btn-sm" onclick="PortMap3D.resetCamera()" title="إعادة ضبط الكاميرا">🎯 <span class="zoom-reset-lbl">توسيط</span></button>
         </div>
       </div>
 
@@ -121,7 +128,7 @@
 
       <!-- Bottom Legend & Controls Hint -->
       <div class="map-hud-bottom">
-        <div class="map-legend">
+        <div class="map-legend map-legend-items">
           <span class="leg-item"><span class="leg-swatch" style="background:#ef4444;border-radius:50%"></span> راك موثّق (سفلي/رئيسي)</span>
           <span class="leg-item"><span class="leg-swatch" style="background:#3b82f6;border-radius:50%"></span> راك علوي (CS2 البوفيه)</span>
           <span class="leg-item"><span class="leg-swatch" style="background:#f59e0b;border-radius:50%"></span> راك البوابة (غرفة الأمن 9U)</span>
@@ -129,8 +136,9 @@
           <span class="leg-item"><span class="leg-line" style="background:#f59e0b"></span> كابل مدفون تحت الأرض</span>
           <span class="leg-item"><span class="leg-line" style="background:#22d3ee"></span> توزيع بين الثلاجات</span>
         </div>
-        <div class="map-legend" style="font-size:0.7rem;color:#94a3b8;">
-          🖱️ سحب يسار: دوران 3D / تحريك 2D &nbsp;•&nbsp; Shift+سحب: تحريك &nbsp;•&nbsp; العجلة: تقريب &nbsp;•&nbsp; ضغطتان أو نقطة الراك: فتح التفاصيل
+        <div class="map-legend map-controls-hint" style="font-size:0.7rem;color:#94a3b8;">
+          <span class="hint-desktop">🖱️ سحب يسار: دوران 3D / تحريك 2D &nbsp;•&nbsp; Shift+سحب: تحريك &nbsp;•&nbsp; العجلة: تقريب &nbsp;•&nbsp; ضغطتان أو نقطة الراك: فتح التفاصيل</span>
+          <span class="hint-touch">👆 سحب بإصبع: دوران/تحريك • إصبعين: تكبير • اضغط على مبنى أو دائرة راك للتفاصيل</span>
         </div>
       </div>
     </section>
@@ -216,13 +224,16 @@
 
         <!-- Visual Rack + Side Panel -->
         <div class="rack-workspace" id="rackVisualWorkspace">
-          <div>
-            <div class="tor-shelf" id="torShelf"></div>
-            <div class="rack-cabinet" id="rackCabinet">
-              <div class="rack-cabinet-brand" id="rackCabinetBrand"></div>
-              <div class="rack-top-vent"></div>
-              <div id="rackBody"></div>
-              <div class="rack-top-vent"></div>
+          <div class="rack-cabinet-col">
+            <div class="rack-scroll-hint">↔ اسحب الراك يميناً ويساراً لعرض جميع البورتات بأبعادها الطبيعية</div>
+            <div class="rack-scroll-shell">
+              <div class="tor-shelf" id="torShelf"></div>
+              <div class="rack-cabinet" id="rackCabinet">
+                <div class="rack-cabinet-brand" id="rackCabinetBrand"></div>
+                <div class="rack-top-vent"></div>
+                <div id="rackBody"></div>
+                <div class="rack-top-vent"></div>
+              </div>
             </div>
           </div>
 
@@ -419,8 +430,24 @@ window.App = (function () {
         RackViewer.closeModal();
         RackViewer.closePhoto();
         closeCompanyModal();
+        closeSidebar();
       }
     });
+  }
+
+  function toggleSidebar() {
+    const sb = document.getElementById("appSidebar");
+    const bd = document.getElementById("sidebarBackdrop");
+    if (!sb || !bd) return;
+    const isOpen = sb.classList.toggle("open");
+    bd.classList.toggle("open", isOpen);
+  }
+
+  function closeSidebar() {
+    const sb = document.getElementById("appSidebar");
+    const bd = document.getElementById("sidebarBackdrop");
+    if (sb) sb.classList.remove("open");
+    if (bd) bd.classList.remove("open");
   }
 
   function renderSidebar() {
@@ -458,6 +485,7 @@ window.App = (function () {
   }
 
   function selectFromSidebar(buildingId) {
+    closeSidebar();
     const b = window.PORT_DATA.BUILDINGS.find(x => x.id === buildingId);
     if (!b) return;
     if (currentLevel !== "map") {
@@ -513,10 +541,13 @@ window.App = (function () {
   }
 
   function goToMap() {
+    closeSidebar();
     setActiveView("map");
+    if (window.PortMap3D && PortMap3D.resize) PortMap3D.resize();
   }
 
   function openBuilding(buildingId) {
+    closeSidebar();
     activeBuildingId = buildingId;
     activeRackId = null;
     highlightSidebar(buildingId);
@@ -526,6 +557,7 @@ window.App = (function () {
   }
 
   function openRack(rackId) {
+    closeSidebar();
     const r = window.PORT_DATA.RACKS[rackId];
     if (!r) return;
     activeRackId = rackId;
@@ -627,6 +659,8 @@ window.App = (function () {
     toggleLayer,
     openCompanyModal,
     closeCompanyModal,
+    toggleSidebar,
+    closeSidebar,
     toast
   };
 })();
