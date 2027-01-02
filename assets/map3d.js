@@ -76,11 +76,18 @@ window.PortMap3D = (function () {
     if (!canvas || !canvas.parentElement) return;
     const rect = canvas.parentElement.getBoundingClientRect();
     if (rect.width < 10 || rect.height < 10) return;
+    const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+    const nextW = Math.round(rect.width * nextDpr);
+    const nextH = Math.round(rect.height * nextDpr);
+    if (width === rect.width && height === rect.height && dpr === nextDpr && canvas.width === nextW && canvas.height === nextH) {
+      return;
+    }
     width = rect.width;
     height = rect.height;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
+    dpr = nextDpr;
+    canvas.width = nextW;
+    canvas.height = nextH;
+    if (ctx) render();
   }
 
   // 3D world (x, y_height, z) -> screen (sx, sy, depth)
